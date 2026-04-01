@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cinema App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #121212;
+      color: white;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+    }
+
+    .form, .lista {
+      flex: 1;
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background: #e50914;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff1f2a;
+    }
+
+    .card {
+      background: #2a2a2a;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+
+    .carrinho {
+      margin-top: 20px;
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🎬 Cinema Dashboard</h1>
+
+  <div class="container">
+
+    <!-- FORM -->
+    <div class="form">
+      <h2>Criar Gênero</h2>
+      <input id="nomeGenero" placeholder="Nome do gênero">
+      <button onclick="criarGenero()">Criar</button>
+
+      <h2>Criar Filme</h2>
+      <input id="titulo" placeholder="Título">
+      <input id="duracao" type="number" placeholder="Duração">
+      <input id="classificacao" placeholder="Classificação">
+      <select id="generoSelect"></select>
+      <button onclick="criarFilme()">Criar Filme</button>
+    </div>
+
+    <!-- LISTAS -->
+    <div class="lista">
+
+      <h2>Filmes</h2>
+      <button onclick="listarFilmes()">Atualizar</button>
+      <div id="filmes"></div>
+
+      <h2>Sessões</h2>
+      <button onclick="listarSessoes()">Atualizar</button>
+      <div id="sessoes"></div>
+
+      <div class="carrinho">
+        <h2>🛒 Carrinho</h2>
+        <ul id="carrinhoLista"></ul>
+        <p>Total: R$ <span id="total">0</span></p>
+        <button onclick="finalizarPedido()">Finalizar Pedido</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
