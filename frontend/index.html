@@ -1,109 +1,281 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Cinema App</title>
+<meta charset="UTF-8">
+<title>Cinema App</title>
 
-  <style>
-    body {
-      font-family: Arial;
-      background: #121212;
-      color: white;
-      padding: 20px;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial;
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+  color: #fff;
+}
 
-    h1 {
-      text-align: center;
-    }
+/* HEADER */
+header {
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333;
+}
 
-    .container {
-      display: flex;
-      gap: 20px;
-    }
+header div:first-child {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1b68ee;
+}
 
-    .form, .lista {
-      flex: 1;
-      background: #1e1e1e;
-      padding: 20px;
-      border-radius: 10px;
-    }
+.menu button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #ccc;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
 
-    input, select, button {
-      width: 100%;
-      padding: 8px;
-      margin: 5px 0;
-      border-radius: 5px;
-      border: none;
-    }
+.menu button:hover {
+  color: white;
+  border: 1px solid #1b68ee;
+}
 
-    button {
-      background: #e50914;
-      color: white;
-      cursor: pointer;
-    }
+/* PAGES */
+.page {
+  display: none;
+  padding: 25px;
+}
 
-    button:hover {
-      background: #ff1f2a;
-    }
+.active {
+  display: block;
+}
 
-    .card {
-      background: #2a2a2a;
-      padding: 10px;
-      margin: 10px 0;
-      border-radius: 8px;
-    }
+/* PAINÉIS */
+.panel {
+  background: rgba(30,30,30,0.9);
+  border: 1px solid #2f2f2f;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
 
-    .carrinho {
-      margin-top: 20px;
-      background: #1e1e1e;
-      padding: 15px;
-      border-radius: 10px;
-    }
-  </style>
+/* INPUTS */
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #121212;
+  color: white;
+}
+
+/* BOTÕES */
+button {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(45deg, #1b68ee, #095de5);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #2b7cff, #0a6cff);
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+/* CARDS */
+.card {
+  background: linear-gradient(145deg, #1c1c1c, #252525);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #333;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+/* MODAL */
+#modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: #1e1e1e;
+  padding: 25px;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 0 20px black;
+}
+
+/* CARRINHO */
+#carrinhoLista li {
+  background: #1c1c1c;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 6px;
+  list-style: none;
+}
+
+#total {
+  color: #1b68ee;
+  font-weight: bold;
+  font-size: 18px;
+}
+</style>
 </head>
 
 <body>
 
-  <h1>🎬 Cinema Dashboard</h1>
+<header>
+  <div>🎬 Cinema</div>
+  <div class="menu">
+    <button onclick="trocarPagina('filmes')">Filmes</button>
+    <button onclick="trocarPagina('admin')">Admin</button>
+    <button onclick="trocarPagina('compra')">Compra</button>
+  </div>
+</header>
 
-  <div class="container">
+<!-- 🎬 FILMES -->
+<div id="filmes" class="page active">
 
-    <!-- FORM -->
-    <div class="form">
-      <h2>Criar Gênero</h2>
-      <input id="nomeGenero" placeholder="Nome do gênero">
-      <button onclick="criarGenero()">Criar</button>
-
-      <h2>Criar Filme</h2>
-      <input id="titulo" placeholder="Título">
-      <input id="duracao" type="number" placeholder="Duração">
-      <input id="classificacao" placeholder="Classificação">
-      <select id="generoSelect"></select>
-      <button onclick="criarFilme()">Criar Filme</button>
-    </div>
-
-    <!-- LISTAS -->
-    <div class="lista">
-
-      <h2>Filmes</h2>
-      <button onclick="listarFilmes()">Atualizar</button>
-      <div id="filmes"></div>
-
-      <h2>Sessões</h2>
-      <button onclick="listarSessoes()">Atualizar</button>
-      <div id="sessoes"></div>
-
-      <div class="carrinho">
-        <h2>🛒 Carrinho</h2>
-        <ul id="carrinhoLista"></ul>
-        <p>Total: R$ <span id="total">0</span></p>
-        <button onclick="finalizarPedido()">Finalizar Pedido</button>
-      </div>
-
-    </div>
-
+  <div class="panel">
+    <h2>Criar Gênero</h2>
+    <input id="nomeGenero">
+    <button onclick="criarGenero()">Criar</button>
   </div>
 
-  <script src="script.js"></script>
+  <div class="panel">
+    <h2>Criar Filme</h2>
+    <input id="titulo" placeholder="Ex: Vingadores: Ultimato">
+    <input id="duracao" type="number" placeholder="Ex: 180 (minutos)">
+    <input id="classificacao" placeholder="Ex: 12 anos">
+    <select id="generoSelect"></select>
+    <button onclick="criarFilme()">Criar</button>
+  </div>
+
+  <div class="panel">
+    <h2>Filmes</h2>
+    <div id="listaFilmes" class="grid"></div>
+  </div>
+
+</div>
+
+<!-- ⚙️ ADMIN -->
+<div id="admin" class="page">
+
+  <div class="panel">
+    <h2>🏢 Criar Sala</h2>
+    <input id="salaNome" placeholder="Identificação">
+    <input id="capacidade" type="number" placeholder="Capacidade">
+    <button onclick="criarSala()">Criar Sala</button>
+  </div>
+
+  <div class="panel">
+    <h2>🏢 Gerenciar Salas</h2>
+    <button onclick="listarSalas()">Atualizar</button>
+    <div id="adminSalas" class="grid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>🕒 Criar Sessão</h2>
+    <input id="dataInicio" type="datetime-local">
+    <input id="valorIngresso" type="number">
+    <select id="filmeSelectSessao"></select>
+    <select id="salaSelectSessao"></select>
+    <button onclick="criarSessao()">Criar Sessão</button>
+  </div>
+
+  <div class="panel">
+    <h2>🕒 Gerenciar Sessões</h2>
+    <button onclick="listarSessoesAdmin()">Atualizar</button>
+    <div id="adminSessoes" class="grid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>🍿 Gerenciar Combos</h2>
+    <button onclick="listarCombosAdmin()">Atualizar</button>
+    <div id="adminCombos" class="grid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>🍿 Criar Combo</h2>
+    <input id="comboNome" placeholder="Ex: Combo Pipoca + Refrigerante">
+    <input id="comboDesc" placeholder="Ex: Pipoca grande + Coca 500ml">
+    <input id="comboPreco" type="number" placeholder="Ex: 25.90">
+    <button onclick="criarCombo()">Criar Combo</button>
+  </div>
+
+  <div class="panel">
+    <h2>🎥 Gerenciar Filmes</h2>
+    <button onclick="listarFilmesAdmin()">Atualizar</button>
+    <div id="adminFilmes" class="grid"></div>
+  </div>
+
+</div>
+
+<!-- 🛒 COMPRA -->
+<div id="compra" class="page">
+
+  <div class="panel">
+    <h2>Sessões Disponíveis</h2>
+    <div id="compraSessoes" class="grid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Combos</h2>
+    <div id="combos" class="grid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>🛒 Carrinho</h2>
+    <ul id="carrinhoLista"></ul>
+    <p>Total: R$ <span id="total">0</span></p>
+    <button onclick="finalizarPedido()">Finalizar</button>
+  </div>
+
+</div>
+
+<!-- 🔥 MODAL -->
+<div id="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle"></h2>
+
+    <input id="modalInput1">
+    <input id="modalInput2">
+    <input id="modalInput3">
+
+    <button onclick="confirmarModal()">Salvar</button>
+    <button onclick="fecharModal()" style="background:#444;">Cancelar</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
